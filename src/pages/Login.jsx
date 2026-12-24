@@ -20,7 +20,8 @@ export default function Login() {
       await login(email, password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
+      if (!err.response) setError('Backend se connect nahi ho paaya. Check VITE_API_URL / backend server.');
+      else setError(err.response?.data?.message || `Login failed (${err.response.status})`);
     } finally {
       setLoading(false);
     }
