@@ -75,7 +75,7 @@ export default function Login() {
             <strong>Demo logins</strong><br />
             Admin: admin@restrosoft.com / admin123<br />
             Waiter: waiter@restrosoft.com / waiter123<br />
-            (Run <code>npm run seed</code> in backend first)
+            Live demo works without backend. Local setup: run <code>npm run seed</code> in backend first.
           </div>
         </div>
       </div>
