@@ -11,6 +11,8 @@ npm run dev
 
 Runs on `http://localhost:5173` and proxies `/api` to `http://localhost:5000` (see `vite.config.js`).
 
+**Vercel deploy:** Root Directory = `frontend` (or repo root if imported standalone). `vercel.json` handles SPA routing. Set Environment Variable `VITE_API_URL` to your deployed backend origin (e.g. `https://restro-backend.vercel.app`) and **Redeploy** so it is baked into the build. Leave it empty for local dev.
+
 Requires the companion backend: https://github.com/thegauravkuntal/Restro-backend
 
 ## Features
