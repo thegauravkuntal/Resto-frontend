@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api';
 
@@ -32,7 +32,7 @@ export default function Tables() {
     if (!el) return window.print();
     const w = window.open('', '_blank', 'width=520,height=700');
     w.document.write(`<!doctype html><html><head><title>Table QR - ${qrTable?.name || ''}</title>
-      <style>body{font-family:Arial,sans-serif;padding:24px;color:#112015}.card{max-width:360px;margin:0 auto;border:2px solid #5C9269;border-radius:18px;padding:28px;text-align:center}.brand{font-size:14px;letter-spacing:1px;color:#5C9269;font-weight:700;text-transform:uppercase}.outlet{font-size:24px;font-weight:800;margin:8px 0 4px}.table{font-size:34px;font-weight:800;margin:14px 0;color:#1D4026}.meta{color:#696969;margin-bottom:14px}img{width:240px;height:240px}.link{font-size:11px;color:#696969;word-break:break-all;margin-top:12px}.foot{margin-top:14px;font-size:13px;color:#5C9269;font-weight:600}</style>
+      <style>body{font-family:Arial,sans-serif;padding:24px;color:#2C1810}.card{max-width:360px;margin:0 auto;border:2px solid #8B5A3C;border-radius:18px;padding:28px;text-align:center}.brand{font-size:14px;letter-spacing:1px;color:#8B5A3C;font-weight:700;text-transform:uppercase}.outlet{font-size:24px;font-weight:800;margin:8px 0 4px}.table{font-size:34px;font-weight:800;margin:14px 0;color:#5C331F}.meta{color:#696969;margin-bottom:14px}img{width:240px;height:240px}.link{font-size:11px;color:#696969;word-break:break-all;margin-top:12px}.foot{margin-top:14px;font-size:13px;color:#8B5A3C;font-weight:600}</style>
       </head><body>${el.innerHTML}<script>window.onload=()=>{window.print();setTimeout(()=>window.close(),300);}</script></body></html>`);
     w.document.close();
   };
@@ -49,7 +49,7 @@ export default function Tables() {
       <div className="table-grid">
         {visible.map(t => <div className={'table-card ' + t.status} key={t._id}>
           <div className="t-name">{t.name}</div>
-          <div className="t-meta">{t.floor} · {t.seats} seats</div>
+          <div className="t-meta">{t.floor} Â· {t.seats} seats</div>
           <div className="t-status"><span className={'badge ' + (t.status === 'available' ? 'badge-green' : t.status === 'occupied' ? 'badge-yellow' : 'badge-blue')}>{t.status}</span></div>
           {t.currentOrder && <div className="muted" style={{ fontSize: 11, marginTop: 8 }}>Order: {t.currentOrder.orderNo}</div>}
           <div className="split" style={{ justifyContent: 'center', marginTop: 12, flexWrap: 'wrap' }}>
@@ -65,7 +65,7 @@ export default function Tables() {
       {qrTable && <div className="modal-backdrop" onClick={() => setQrTable(null)}>
         <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
           <div className="modal-header">
-            <h3>Table QR · {qrTable.name}</h3>
+            <h3>Table QR Â· {qrTable.name}</h3>
             <button className="btn btn-secondary btn-sm" onClick={() => setQrTable(null)}>Close</button>
           </div>
           <div className="modal-body">
@@ -75,7 +75,7 @@ export default function Tables() {
                 <div className="outlet" style={{ fontSize: 22, fontWeight: 800, margin: '8px 0 4px', color: 'var(--text-strong)' }}>{settings.outletName || 'Restrosoft Restaurant'}</div>
                 <div className="muted" style={{ fontSize: 12, marginBottom: 10 }}>Scan to view menu / place order</div>
                 <div className="table" style={{ fontSize: 32, fontWeight: 800, color: 'var(--primary-text)', margin: '10px 0' }}>{qrTable.name}</div>
-                <div className="meta" style={{ color: 'var(--muted)', marginBottom: 14 }}>{qrTable.floor} · {qrTable.seats} seats</div>
+                <div className="meta" style={{ color: 'var(--muted)', marginBottom: 14 }}>{qrTable.floor} Â· {qrTable.seats} seats</div>
                 <img src={qrImg(qrTable)} alt={`QR for ${qrTable.name}`} style={{ width: 240, height: 240, maxWidth: '100%', borderRadius: 8, background: '#fff', padding: 8 }} />
                 <div className="link" style={{ fontSize: 11, color: 'var(--muted)', wordBreak: 'break-all', marginTop: 12 }}>{qrLink(qrTable)}</div>
                 <div className="foot" style={{ marginTop: 12, fontSize: 13, color: 'var(--primary)', fontWeight: 600 }}>Thank you! Visit again.</div>
@@ -91,3 +91,4 @@ export default function Tables() {
     </div>
   );
 }
+
