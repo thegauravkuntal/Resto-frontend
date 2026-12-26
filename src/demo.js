@@ -64,6 +64,28 @@ const inventory = [
 const purchases = [];
 const reservations = [];
 
+const staff = [
+  { _id: 'stf1', name: 'Ramesh Kumar', role: 'manager', phone: '9876500101', shift: 'Full Day', salary: 22000, status: 'active', joinedAt: daysAgo(120) },
+  { _id: 'stf2', name: 'Suresh Patel', role: 'cashier', phone: '9876500102', shift: 'Morning', salary: 15000, status: 'active', joinedAt: daysAgo(90) },
+  { _id: 'stf3', name: 'Amit Singh', role: 'waiter', phone: '9876500103', shift: 'Evening', salary: 12000, status: 'active', joinedAt: daysAgo(60) },
+  { _id: 'stf4', name: 'Vikram Rao', role: 'kitchen', phone: '9876500104', shift: 'Full Day', salary: 18000, status: 'active', joinedAt: daysAgo(45) },
+  { _id: 'stf5', name: 'Neha Sharma', role: 'captain', phone: '9876500105', shift: 'Morning', salary: 16000, status: 'active', joinedAt: daysAgo(30) },
+];
+
+const attendance = [
+  { _id: uid(), staff: 'stf1', date: new Date().toISOString().slice(0, 10), status: 'Present', checkIn: '09:05 AM' },
+  { _id: uid(), staff: 'stf2', date: new Date().toISOString().slice(0, 10), status: 'Present', checkIn: '09:15 AM' },
+  { _id: uid(), staff: 'stf3', date: new Date().toISOString().slice(0, 10), status: 'Half Day', checkIn: '01:10 PM' },
+  { _id: uid(), staff: 'stf4', date: new Date().toISOString().slice(0, 10), status: 'Present', checkIn: '08:55 AM' },
+];
+
+const onlineOrders = [
+  { _id: uid(), orderNo: 'ONL-1001', source: 'Zomato', customerName: 'Ankit Verma', phone: '9876511111', items: [{ name: 'Paneer Butter Masala', qty: 1 }, { name: 'Butter Naan', qty: 2 }], total: 368, paymentMethod: 'Online', status: 'new', createdAt: now() },
+  { _id: uid(), orderNo: 'ONL-1002', source: 'Swiggy', customerName: 'Pooja Mehta', phone: '9876522222', items: [{ name: 'Chicken Biryani', qty: 1 }, { name: 'Cold Coffee', qty: 1 }], total: 420, paymentMethod: 'Online', status: 'preparing', createdAt: daysAgo(0) },
+  { _id: uid(), orderNo: 'ONL-1003', source: 'Website', customerName: 'Rahul Jain', phone: '9876533333', items: [{ name: 'Veg Biryani', qty: 2 }, { name: 'Gulab Jamun', qty: 2 }], total: 640, paymentMethod: 'UPI', status: 'ready', createdAt: daysAgo(0) },
+  { _id: uid(), orderNo: 'ONL-1004', source: 'Zomato', customerName: 'Sneha Kapoor', phone: '9876544444', items: [{ name: 'Masala Chai', qty: 2 }, { name: 'Paneer Tikka', qty: 1 }], total: 315, paymentMethod: 'Online', status: 'completed', createdAt: daysAgo(1) },
+];
+
 const calc = (items, discount = 0, serviceChargePercent = 0) => {
   const subtotal = items.reduce((s, it) => s + Number(it.price) * Number(it.qty || 1), 0);
   const tax = items.reduce((s, it) => s + Number(it.price) * Number(it.qty || 1) * (Number(it.taxPercent || 5) / 100), 0);
@@ -269,6 +291,39 @@ export function demoAdapter(config) {
       if (method === 'post') { const r = { _id: uid(), status: 'booked', createdAt: now(), ...body(config) }; reservations.unshift(r); return Promise.resolve(ok(config, r)); }
       if (method === 'put') { const r = reservations.find(x => x._id === id); if (r) Object.assign(r, body(config)); return Promise.resolve(ok(config, r)); }
       if (method === 'delete') { const i = reservations.findIndex(x => x._id === id); if (i >= 0) reservations.splice(i, 1); return Promise.resolve(ok(config, { deleted: true })); }
+      break;
+
+    case 'staff':
+      if (method === 'get') return Promise.resolve(ok(config, clone(staff)));
+      if (method === 'post') { const s = { _id: uid(), status: 'active', joinedAt: now(), ...body(config) }; staff.unshift(s); return Promise.resolve(ok(config, s)); }
+      if (method === 'put' || method === 'patch') { const s = staff.find(x => x._id === id); if (s) Object.assign(s, body(config)); return Promise.resolve(ok(config, s)); }
+      if (method === 'delete') { const i = staff.findIndex(x => x._id === id); if (i >= 0) staff.splice(i, 1); return Promise.resolve(ok(config, { deleted: true })); }
+      break;
+
+    case 'attendance': {
+      if (method === 'get') {
+        const q = new URLSearchParams(query.replace(/^\?/, ''));
+        const date = q.get('date');
+        const list = attendance.filter(a => !date || a.date === date).map(a => ({ ...a, staff: staff.find(s => s._id === (a.staff?._id || a.staff)) || a.staff }));
+        return Promise.resolve(ok(config, clone(list)));
+      }
+      if (method === 'post') {
+        const b = body(config);
+        const idx = attendance.findIndex(a => (a.staff?._id || a.staff) === b.staffId && a.date === b.date);
+        const rec = { _id: idx >= 0 ? attendance[idx]._id : uid(), staff: b.staffId, date: b.date, status: b.status, checkIn: b.checkIn || '' };
+        if (idx >= 0) attendance[idx] = rec; else attendance.unshift(rec);
+        return Promise.resolve(ok(config, { ...rec, staff: staff.find(s => s._id === b.staffId) || b.staffId }));
+      }
+      break;
+    }
+
+    case 'online-orders':
+      if (method === 'get') return Promise.resolve(ok(config, clone(onlineOrders)));
+      if (method === 'patch' && action === 'status') {
+        const o = onlineOrders.find(x => x._id === id);
+        if (o) o.status = body(config).status || o.status;
+        return Promise.resolve(ok(config, clone(o)));
+      }
       break;
 
     case 'dashboard':

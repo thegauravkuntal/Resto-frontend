@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api';
 
@@ -30,7 +30,7 @@ const StatCard = ({ icon, label, value, prefix = '', glow, delay }) => {
       <div className="hz-stat-inner">
         <div className="hz-stat-top">
           <div className={'hz-icon ' + glow}>{icon}</div>
-          <span className="hz-live">▲ Live</span>
+          <span className="hz-live">● Live</span>
         </div>
         <div className="hz-value">{display}</div>
         <div className="hz-label">{label}</div>
@@ -49,7 +49,7 @@ const Donut = ({ segments }) => {
     <div style={{ position: 'relative', width: size, height: size }}>
       <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
         <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--hz-track)" strokeWidth={stroke} />
-        {segments.map((s, i) => {
+        {segments.map((s) => {
           const len = (s.value / total) * circ;
           const el = <circle key={s.label} cx={size / 2} cy={size / 2} r={radius} fill="none"
             stroke={s.color} strokeWidth={stroke} strokeDasharray={`${len} ${circ - len}`}
@@ -77,9 +77,9 @@ export default function Dashboard() {
   const running = d.runningOrders;
   const completedToday = Math.max(0, d.todayCount - running);
   const segments = [
-    { label: 'Running', value: running, color: '#f59e0b' },
-    { label: 'Completed', value: completedToday, color: '#34d399' },
-    { label: 'Occupied Tables', value: d.tables.occupied, color: '#38bdf8' },
+    { label: 'Running', value: running, color: '#D6B56A' },
+    { label: 'Completed', value: completedToday, color: '#5C9269' },
+    { label: 'Occupied Tables', value: d.tables.occupied, color: '#99C7A3' },
   ];
 
   return (
@@ -87,7 +87,7 @@ export default function Dashboard() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Dashboard <span className="neon-text">Overview</span></h1>
-          <p className="page-sub">Real-time stats of your restaurant</p>
+          <p className="page-sub">Real-time stats for your restaurant — AIVENSYS Restrosoft</p>
         </div>
         <div className="header-actions">
           <Link className="btn" to="/pos">+ New Order (POS)</Link>
@@ -99,19 +99,19 @@ export default function Dashboard() {
         <StatCard icon="₹" label="Today's Sales" value={d.todaySales} prefix="₹" glow="hz-emerald" delay={0} />
         <StatCard icon="🧾" label="Running Orders" value={running} glow="hz-sky" delay={0.08} />
         <StatCard icon="▦" label="Tables Occupied" value={`${d.tables.occupied} / ${d.tables.total}`} glow="hz-purple" delay={0.16} />
-        <StatCard icon="📈" label="Total Revenue" value={d.totalRevenue} prefix="₹" glow="hz-amber" delay={0.24} />
+        <StatCard icon="↗" label="Total Revenue" value={d.totalRevenue} prefix="₹" glow="hz-amber" delay={0.24} />
       </div>
 
       <div className="grid-2">
         <div className="hz-panel">
           <div className="hz-panel-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
             <div>
-              <div className="hz-panel-title"><span style={{ color: '#d946ef' }}>▤</span> Sales Overview</div>
+              <div className="hz-panel-title"><span style={{ color: '#5C9269' }}>◔</span> Sales Overview</div>
               <div className="hz-panel-sub">Last 7 days revenue</div>
             </div>
             <div className="hz-legend">
-              <span><i className="hz-dot" style={{ background: '#f59e0b' }} /> Sales</span>
-              <span><i className="hz-dot" style={{ background: '#34d399' }} /> Live</span>
+              <span><i className="hz-dot" style={{ background: '#5C9269' }} /> Sales</span>
+              <span><i className="hz-dot" style={{ background: '#99C7A3' }} /> Live</span>
             </div>
           </div>
           <div className="hz-bars">
@@ -126,13 +126,13 @@ export default function Dashboard() {
         </div>
 
         <div className="hz-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div className="hz-panel-title" style={{ alignSelf: 'flex-start', marginBottom: 14 }}><span style={{ color: '#d946ef' }}>◉</span> Order Status</div>
+          <div className="hz-panel-title" style={{ alignSelf: 'flex-start', marginBottom: 14 }}><span style={{ color: '#5C9269' }}>◕</span> Order Status</div>
           <div className="hz-donut-wrap">
             <Donut segments={segments} />
             <div className="hz-legend" style={{ justifyContent: 'center', marginTop: 16 }}>
-              <div style={{ textAlign: 'center' }}><div style={{ color: '#f59e0b', fontWeight: 800, fontSize: 18 }}>{running}</div><div>Running</div></div>
-              <div style={{ textAlign: 'center' }}><div style={{ color: '#34d399', fontWeight: 800, fontSize: 18 }}>{completedToday}</div><div>Completed</div></div>
-              <div style={{ textAlign: 'center' }}><div style={{ color: '#38bdf8', fontWeight: 800, fontSize: 18 }}>{d.tables.occupied}</div><div>Tables</div></div>
+              <div style={{ textAlign: 'center' }}><div style={{ color: '#D6B56A', fontWeight: 800, fontSize: 18 }}>{running}</div><div>Running</div></div>
+              <div style={{ textAlign: 'center' }}><div style={{ color: '#5C9269', fontWeight: 800, fontSize: 18 }}>{completedToday}</div><div>Completed</div></div>
+              <div style={{ textAlign: 'center' }}><div style={{ color: '#99C7A3', fontWeight: 800, fontSize: 18 }}>{d.tables.occupied}</div><div>Tables</div></div>
             </div>
           </div>
         </div>
@@ -141,9 +141,9 @@ export default function Dashboard() {
       <div className="hz-mini-row">
         {[
           { icon: '🧾', label: "Today's Orders", value: d.todayCount, cls: 'hz-sky' },
-          { icon: '👥', label: 'Customers', value: d.customers, cls: 'hz-purple' },
-          { icon: '☰', label: 'Menu Items', value: d.menuItems, cls: 'hz-emerald' },
-          { icon: '⚠', label: 'Low Stock Items', value: d.lowStock.length, cls: 'hz-amber' },
+          { icon: '👤', label: 'Customers', value: d.customers, cls: 'hz-purple' },
+          { icon: '☰', label: 'Food Menu Items', value: d.menuItems, cls: 'hz-emerald' },
+          { icon: '📦', label: 'Low Stock Items', value: d.lowStock.length, cls: 'hz-amber' },
         ].map((x, i) => <div className="hz-mini" key={x.label} style={{ animation: `hzIn .4s ease ${0.55 + i * 0.08}s both` }}>
           <div className={'hz-icon hz-icon-lg ' + x.cls}>{x.icon}</div>
           <div><div className="hz-mini-val">{x.value}</div><div className="hz-mini-label">{x.label}</div></div>
@@ -151,10 +151,10 @@ export default function Dashboard() {
       </div>
 
       <div className="hz-banner">
-        <div className="hz-banner-orb" style={{ background: '#d946ef', opacity: 0.25, top: -60, right: -30 }} />
-        <div className="hz-banner-orb" style={{ background: '#0ea5e9', opacity: 0.22, bottom: -70, left: -30 }} />
-        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div className="hz-icon hz-icon-lg hz-purple">★</div>
+        <div className="hz-banner-orb" style={{ background: '#5C9269', opacity: 0.25, top: -60, right: -30 }} />
+        <div className="hz-banner-orb" style={{ background: '#99C7A3', opacity: 0.22, bottom: -70, left: -30 }} />
+        <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+          <div className="hz-icon hz-icon-lg hz-emerald">✦</div>
           <div>
             <div className="hz-panel-title">Quick Summary</div>
             <div className="hz-label" style={{ marginTop: 4 }}>

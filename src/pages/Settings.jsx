@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import api from '../api';
 
 const emptyUser = { name: '', email: '', password: '', role: 'cashier', phone: '' };
@@ -42,7 +42,7 @@ export default function Settings() {
         <div className="card"><div className="card-header"><div className="card-title">Staff Logins ({users.length})</div></div>
           <div className="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>
             {users.map(u => <tr key={u._id}><td><strong>{u.name}</strong></td><td>{u.email}</td><td><span className="badge badge-blue">{u.role}</span></td><td><span className={'badge ' + (u.isActive ? 'badge-green' : 'badge-red')}>{u.isActive ? 'Active' : 'Inactive'}</span></td>
-              <td><button className="btn btn-danger btn-sm" onClick={() => delUser(u._id)}>✕</button></td></tr>)}
+              <td><button className="btn btn-danger btn-sm" onClick={() => delUser(u._id)}>âœ•</button></td></tr>)}
           </tbody></table></div>
         </div>
         <div className="card"><div className="card-header"><div className="card-title">Add Staff Login</div></div>
@@ -58,15 +58,15 @@ export default function Settings() {
         </div>
       </div>}
 
-      {tab === 'plan' && <div className="card"><div className="card-header"><div className="card-title">Restrosoft Subscription Plans · AIVENSYS</div></div><div className="card-body">
+      {tab === 'plan' && <div className="card"><div className="card-header"><div className="card-title">Restrosoft Subscription Plans Â· AIVENSYS</div></div><div className="card-body">
         <div className="table-wrap"><table><thead><tr><th>Plan</th><th>Annual / Outlet</th><th>Included Capabilities</th></tr></thead><tbody>
-          <tr><td><strong>Essential</strong></td><td>₹7,999</td><td>POS billing, menu &amp; variants, KOT print, table management, tax/discounts/payments, 20+ reports, staff roles, cloud backup</td></tr>
-          <tr><td><strong>Growth</strong> <span className="badge badge-green">Recommended</span></td><td>₹14,999</td><td>Everything in Essential + inventory, purchases &amp; suppliers, recipe mapping, customer database, QR menu, 50+ reports, multi-terminal</td></tr>
-          <tr><td><strong>Premium</strong></td><td>₹24,999</td><td>Everything in Growth + KDS, captain ordering, loyalty &amp; feedback, online ordering page, reconciliation, multi-outlet dashboard, priority support</td></tr>
+          <tr><td><strong>Essential</strong></td><td>â‚¹7,999</td><td>POS billing, menu &amp; variants, KOT print, table management, tax/discounts/payments, 20+ reports, staff roles, cloud backup</td></tr>
+          <tr><td><strong>Growth</strong> <span className="badge badge-green">Recommended</span></td><td>â‚¹14,999</td><td>Everything in Essential + inventory, purchases &amp; suppliers, recipe mapping, customer database, QR menu, 50+ reports, multi-terminal</td></tr>
+          <tr><td><strong>Premium</strong></td><td>â‚¹24,999</td><td>Everything in Growth + KDS, captain ordering, loyalty &amp; feedback, online ordering page, reconciliation, multi-outlet dashboard, priority support</td></tr>
         </tbody></table></div>
         <div className="section-title mt-16">Available Add-ons</div>
         <div className="chip-row">
-          {[['Kitchen Display System', '₹4,999/yr'], ['Captain / Waiter App', '₹3,999/yr'], ['QR Menu & Ordering', '₹3,999/yr'], ['Restaurant Website', 'From ₹7,500 setup'], ['Loyalty & Feedback', '₹3,499/yr'], ['Multi-Outlet Control', 'Custom quote'], ['Central Kitchen', 'Custom quote'], ['Custom API / ERP Link', 'Custom quote']].map(([n, p]) =>
+          {[['Kitchen Display System', 'â‚¹4,999/yr'], ['Captain / Waiter App', 'â‚¹3,999/yr'], ['QR Menu & Ordering', 'â‚¹3,999/yr'], ['Restaurant Website', 'From â‚¹7,500 setup'], ['Loyalty & Feedback', 'â‚¹3,499/yr'], ['Multi-Outlet Control', 'Custom quote'], ['Central Kitchen', 'Custom quote'], ['Custom API / ERP Link', 'Custom quote']].map(([n, p]) =>
             <span className="badge badge-gray" key={n}>{n}: {p}</span>)}
         </div>
         <p className="muted mt-16" style={{ fontSize: 12 }}>Prices are indicative annual subscription fees per outlet, exclusive of applicable GST. Hardware, third-party subscriptions, aggregator charges and integration availability depend on approved scope. Demo credentials above are for the local installation.</p>
@@ -74,3 +74,4 @@ export default function Settings() {
     </div>
   );
 }
+

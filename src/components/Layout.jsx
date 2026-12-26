@@ -4,22 +4,24 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
 const nav = [
-  { to: '/', label: 'Dashboard', icon: '▣' },
-  { to: '/pos', label: 'POS Billing', icon: '⌨' },
+  { to: '/', label: 'Dashboard', icon: '⌂' },
+  { to: '/pos', label: 'POS Billing', icon: '₹' },
   { to: '/orders', label: 'Orders', icon: '🧾' },
   { to: '/kitchen', label: 'Kitchen / KOT', icon: '🍳' },
-  { to: '/tables', label: 'Tables', icon: '▦' },
-  { to: '/menu', label: 'Menu', icon: '☰' },
-  { to: '/customers', label: 'Customers', icon: '👥' },
+  { to: '/tables', label: 'Tables & QR', icon: '▦' },
+  { to: '/menu', label: 'Food Menu', icon: '☰' },
+  { to: '/customers', label: 'Customers', icon: '👤' },
   { to: '/inventory', label: 'Inventory', icon: '📦' },
   { to: '/reservations', label: 'Reservations', icon: '📅' },
+  { to: '/online-orders', label: 'Online Orders', icon: '🌐' },
+  { to: '/staff', label: 'Staff & Attendance', icon: '🪪' },
   { to: '/reports', label: 'Reports', icon: '📊' },
   { to: '/settings', label: 'Settings', icon: '⚙' },
 ];
 
 const waiterNav = [
   { to: '/waiter', label: 'My Orders', icon: '🧾' },
-  { to: '/tables', label: 'Tables', icon: '▦' },
+  { to: '/tables', label: 'Tables & QR', icon: '▦' },
 ];
 
 export default function Layout() {

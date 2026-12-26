@@ -14,6 +14,8 @@ import Reservations from './pages/Reservations';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
 import Waiter from './pages/Waiter';
+import StaffAttendance from './pages/StaffAttendance';
+import OnlineOrders from './pages/OnlineOrders';
 
 function Protected({ children }) {
   const { user } = useAuth();
@@ -47,6 +49,8 @@ export default function App() {
         <Route path="customers" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Customers /></RoleRoute>} />
         <Route path="inventory" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Inventory /></RoleRoute>} />
         <Route path="reservations" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Reservations /></RoleRoute>} />
+        <Route path="online-orders" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><OnlineOrders /></RoleRoute>} />
+        <Route path="staff" element={<RoleRoute roles={['owner', 'manager']}><StaffAttendance /></RoleRoute>} />
         <Route path="reports" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Reports /></RoleRoute>} />
         <Route path="settings" element={<RoleRoute roles={['owner', 'manager']}><Settings /></RoleRoute>} />
       </Route>

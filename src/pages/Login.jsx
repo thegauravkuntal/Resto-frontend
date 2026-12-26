@@ -33,23 +33,26 @@ export default function Login() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div className="brand-mark">R</div>
           <div>
-            <div style={{ fontSize: 22, fontWeight: 800 }}>Restrosoft</div>
-            <div style={{ fontSize: 10, letterSpacing: 1.5, color: '#9fc7b8' }}>AIVENSYS SOFTWARE SOLUTIONS</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#FFFBE9' }}>Restrosoft</div>
+            <div style={{ fontSize: 10, letterSpacing: 1.5, color: '#99C7A3' }}>AIVENSYS SOFTWARE SOLUTIONS</div>
           </div>
         </div>
         <div>
+          <div style={{ display: 'inline-block', padding: '7px 14px', borderRadius: 999, background: 'rgba(153,199,163,0.14)', border: '1px solid rgba(153,199,163,0.28)', color: '#CFE8D5', fontSize: 11, fontWeight: 700, letterSpacing: 0.8, marginBottom: 18 }}>
+            BUILT FOR RESTAURANTS · CAFÉS · QSRs · BAKERIES · CLOUD KITCHENS · FOOD COURTS
+          </div>
           <h1>One platform.<br />Every restaurant operation.</h1>
-          <p>Restaurant POS, billing, kitchen, inventory and growth — built to keep your daily work organised and your business information within reach.</p>
+          <p>A unified operating system for front desk, service team, kitchen and management — designed to keep daily work organised and business information within reach.</p>
           <div className="login-features">
-            <div className="login-feature">⌨ POS Billing &amp; Payments</div>
-            <div className="login-feature">▦ Table &amp; Order Management</div>
+            <div className="login-feature">₹ POS Billing &amp; Payments</div>
+            <div className="login-feature">▦ Tables &amp; QR Management</div>
             <div className="login-feature">🍳 Kitchen &amp; KOT</div>
             <div className="login-feature">📦 Inventory &amp; Purchase</div>
-            <div className="login-feature">👥 Customers &amp; Loyalty</div>
+            <div className="login-feature">👤 Customers &amp; Loyalty</div>
             <div className="login-feature">📊 Reports &amp; Control</div>
           </div>
         </div>
-        <div style={{ fontSize: 12, color: '#9fc7b8' }}>Innovate beyond limits · Restaurants | Cafés | QSRs | Cloud Kitchens</div>
+        <div style={{ fontSize: 12, color: '#99C7A3' }}>Innovate beyond limits · AIVENSYS</div>
       </div>
       <div className="login-panel">
         <div className="theme-toggle">
