@@ -4,6 +4,37 @@ import api from '../api';
 const inr = (n) => 'â‚¹' + Number(n || 0).toLocaleString('en-IN');
 const emptyItem = { name: '', category: '', price: '', description: '', type: 'veg', station: 'Main Kitchen', taxPercent: 5, isAvailable: true, icon: '🍽️' };
 
+const foodIcon = (it) => {
+  if (it.icon) return it.icon;
+  const n = (it.name||'').toLowerCase();
+  if (n.includes('paneer tikka')) return '🍢';
+  if (n.includes('manchur')) return '🥟';
+  if (n.includes('wing')) return '🍗';
+  if (n.includes('butter chicken')) return '🍛';
+  if (n.includes('paneer')) return '🧀';
+  if (n.includes('dal')) return '🥘';
+  if (n.includes('garlic naan')) return '🥖';
+  if (n.includes('naan') || n.includes('roti') || n.includes('bread')) return '🫓';
+  if (n.includes('biryani')) return '🍚';
+  if (n.includes('rice')) return '🍚';
+  if (n.includes('chai') || n.includes('tea')) return '☕';
+  if (n.includes('coffee')) return '🥤';
+  if (n.includes('juice') || n.includes('shake') || n.includes('cold')) return '🥤';
+  if (n.includes('gulab') || n.includes('jamun') || n.includes('dessert') || n.includes('sweet')) return '🍮';
+  if (n.includes('cake') || n.includes('pastry')) return '🍰';
+  if (n.includes('pizza')) return '🍕';
+  if (n.includes('burger')) return '🍔';
+  if (n.includes('momo')) return '🥟';
+  if (n.includes('noodle') || n.includes('chow')) return '🍜';
+  if (n.includes('sandwich')) return '🥪';
+  if (n.includes('salad')) return '🥗';
+  if (n.includes('soup')) return '🍲';
+  if (n.includes('fish')) return '🐟';
+  if (n.includes('egg')) return '🥚';
+  if (n.includes('chicken') || n.includes('mutton')) return '🍗';
+  return it.type === 'non-veg' ? '🍗' : '🍽️';
+};
+
 export default function Menu() {
   const [items, setItems] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -47,7 +78,7 @@ export default function Menu() {
             <div className="card-header"><div className="card-title">Food Items</div><input className="input" style={{ width: 180 }} placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} /></div>
             <div className="table-wrap"><table><thead><tr><th>Image</th><th>Item</th><th>Category</th><th>Station</th><th>Price</th><th>Avail.</th><th></th></tr></thead><tbody>
               {filtered.map(i => <tr key={i._id}>
-                <td><div style={{width:46,height:42,borderRadius:10,background:'var(--bg-soft)',border:'1px solid var(--line)',display:'grid',placeItems:'center',fontSize:22}}>{i.icon || (i.type==='non-veg'?'🍗':'🍽️')}</div></td><td><span className={'veg-dot' + (i.type === 'non-veg' ? ' non' : '')} /><strong>{i.name}</strong></td>
+                <td><div style={{width:46,height:42,borderRadius:10,background:'var(--bg-soft)',border:'1px solid var(--line)',display:'grid',placeItems:'center',fontSize:22}}>{foodIcon(i)}</div></td><td><span className={'veg-dot' + (i.type === 'non-veg' ? ' non' : '')} /><strong>{i.name}</strong></td>
                 <td>{i.category?.name}</td><td>{i.station}</td><td>{inr(i.price)}</td>
                 <td><button className={'badge ' + (i.isAvailable ? 'badge-green' : 'badge-red')} style={{ border: 'none' }} onClick={async () => { await api.put(`/menu/${i._id}`, { isAvailable: !i.isAvailable }); load(); }}>{i.isAvailable ? 'Available' : 'Off'}</button></td>
                 <td><div className="split">

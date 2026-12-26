@@ -4,6 +4,37 @@ import BillModal from '../components/BillModal';
 
 const inr = (n) => 'â‚¹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
+const foodIcon = (it) => {
+  if (it.icon) return it.icon;
+  const n = (it.name||'').toLowerCase();
+  if (n.includes('paneer tikka')) return '🍢';
+  if (n.includes('manchur')) return '🥟';
+  if (n.includes('wing')) return '🍗';
+  if (n.includes('butter chicken')) return '🍛';
+  if (n.includes('paneer')) return '🧀';
+  if (n.includes('dal')) return '🥘';
+  if (n.includes('garlic naan')) return '🥖';
+  if (n.includes('naan') || n.includes('roti') || n.includes('bread')) return '🫓';
+  if (n.includes('biryani')) return '🍚';
+  if (n.includes('rice')) return '🍚';
+  if (n.includes('chai') || n.includes('tea')) return '☕';
+  if (n.includes('coffee')) return '🥤';
+  if (n.includes('juice') || n.includes('shake') || n.includes('cold')) return '🥤';
+  if (n.includes('gulab') || n.includes('jamun') || n.includes('dessert') || n.includes('sweet')) return '🍮';
+  if (n.includes('cake') || n.includes('pastry')) return '🍰';
+  if (n.includes('pizza')) return '🍕';
+  if (n.includes('burger')) return '🍔';
+  if (n.includes('momo')) return '🥟';
+  if (n.includes('noodle') || n.includes('chow')) return '🍜';
+  if (n.includes('sandwich')) return '🥪';
+  if (n.includes('salad')) return '🥗';
+  if (n.includes('soup')) return '🍲';
+  if (n.includes('fish')) return '🐟';
+  if (n.includes('egg')) return '🥚';
+  if (n.includes('chicken') || n.includes('mutton')) return '🍗';
+  return it.type === 'non-veg' ? '🍗' : '🍽️';
+};
+
 export default function POS() {
   const [categories, setCategories] = useState([]);
   const [items, setItems] = useState([]);
@@ -130,7 +161,7 @@ export default function POS() {
             {filtered.map(it => (
               <div className="menu-card" key={it._id} onClick={() => add(it)} style={{ padding: 0, overflow: 'hidden' }}>
                 <div style={{ width: '100%', height: 110, background: 'linear-gradient(180deg, var(--bg-soft), var(--surface))', display: 'grid', placeItems: 'center', fontSize: 46, borderBottom: '1px solid var(--line)' }}>
-                  {it.icon || (it.type === 'non-veg' ? '🍗' : '🍽️')}
+                  {foodIcon(it)}
                 </div>
                 <div style={{ padding: 12 }}>
                   <div className="name"><span className={'veg-dot' + (it.type === 'non-veg' ? ' non' : '')} />{it.name}</div>
