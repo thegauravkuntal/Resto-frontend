@@ -2,7 +2,7 @@
 import api from '../api';
 
 const inr = (n) => 'â‚¹' + Number(n || 0).toLocaleString('en-IN');
-const emptyItem = { name: '', category: '', price: '', description: '', type: 'veg', station: 'Main Kitchen', taxPercent: 5, isAvailable: true, image: '' };
+const emptyItem = { name: '', category: '', price: '', description: '', type: 'veg', station: 'Main Kitchen', taxPercent: 5, isAvailable: true, icon: '🍽️' };
 
 export default function Menu() {
   const [items, setItems] = useState([]);
@@ -47,7 +47,7 @@ export default function Menu() {
             <div className="card-header"><div className="card-title">Food Items</div><input className="input" style={{ width: 180 }} placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} /></div>
             <div className="table-wrap"><table><thead><tr><th>Image</th><th>Item</th><th>Category</th><th>Station</th><th>Price</th><th>Avail.</th><th></th></tr></thead><tbody>
               {filtered.map(i => <tr key={i._id}>
-                <td>{i.image ? <img src={i.image} alt={i.name} style={{width:52,height:42,objectFit:'cover',borderRadius:8,border:'1px solid var(--line)'}} /> : <div style={{width:52,height:42,borderRadius:8,background:'var(--gray-soft)'}} />}</td><td><span className={'veg-dot' + (i.type === 'non-veg' ? ' non' : '')} /><strong>{i.name}</strong></td>
+                <td><div style={{width:46,height:42,borderRadius:10,background:'var(--bg-soft)',border:'1px solid var(--line)',display:'grid',placeItems:'center',fontSize:22}}>{i.icon || (i.type==='non-veg'?'🍗':'🍽️')}</div></td><td><span className={'veg-dot' + (i.type === 'non-veg' ? ' non' : '')} /><strong>{i.name}</strong></td>
                 <td>{i.category?.name}</td><td>{i.station}</td><td>{inr(i.price)}</td>
                 <td><button className={'badge ' + (i.isAvailable ? 'badge-green' : 'badge-red')} style={{ border: 'none' }} onClick={async () => { await api.put(`/menu/${i._id}`, { isAvailable: !i.isAvailable }); load(); }}>{i.isAvailable ? 'Available' : 'Off'}</button></td>
                 <td><div className="split">
@@ -71,7 +71,7 @@ export default function Menu() {
                   <div className="field"><label>Food Type</label><select className="input" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}><option value="veg">Veg</option><option value="non-veg">Non-veg</option><option value="egg">Egg</option><option value="other">Other</option></select></div>
                   <div className="field"><label>Kitchen Station</label><input className="input" list="stations" value={form.station} onChange={(e) => setForm({ ...form, station: e.target.value })} /><datalist id="stations">{['Main Kitchen', 'Tandoor', 'Chinese', 'Beverage', 'Dessert'].map(s => <option key={s} value={s} />)}</datalist></div>
                   <div className="field"><label>Tax %</label><input className="input" type="number" min="0" value={form.taxPercent} onChange={(e) => setForm({ ...form, taxPercent: e.target.value })} /></div>
-                  <div className="field" style={{ gridColumn: '1/-1' }}><label>Image URL</label><input className="input" value={form.image || ''} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder="https://..." /></div>
+                  <div className="field"><label>Icon (emoji)</label><input className="input" value={form.icon || ''} onChange={(e) => setForm({ ...form, icon: e.target.value })} placeholder="🍛" /></div>
                   <div className="field" style={{ gridColumn: '1/-1' }}><label>Description</label><input className="input" value={form.description || ''} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
                 </div>
                 <div className="form-actions"><button className="btn">{editId ? 'Update Item' : 'Add Item'}</button></div>

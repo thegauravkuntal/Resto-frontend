@@ -129,7 +129,9 @@ export default function POS() {
           <div className="menu-grid">
             {filtered.map(it => (
               <div className="menu-card" key={it._id} onClick={() => add(it)} style={{ padding: 0, overflow: 'hidden' }}>
-                {it.image ? <img src={it.image} alt={it.name} style={{ width: '100%', height: 120, objectFit: 'cover', display: 'block' }} loading="lazy" /> : <div style={{ width: '100%', height: 120, background: 'var(--gray-soft)', display: 'grid', placeItems: 'center', color: 'var(--muted)', fontSize: 12 }}>No Image</div>}
+                <div style={{ width: '100%', height: 110, background: 'linear-gradient(180deg, var(--bg-soft), var(--surface))', display: 'grid', placeItems: 'center', fontSize: 46, borderBottom: '1px solid var(--line)' }}>
+                  {it.icon || (it.type === 'non-veg' ? '🍗' : '🍽️')}
+                </div>
                 <div style={{ padding: 12 }}>
                   <div className="name"><span className={'veg-dot' + (it.type === 'non-veg' ? ' non' : '')} />{it.name}</div>
                   <div className="meta">{it.category?.name} · {it.station}</div>
