@@ -3,39 +3,39 @@
 /* Falcon Ayurveda-inspired palette (cream + forest green) */
 :root,
 [data-theme='light'] {
-  --bg: #FFFBE9;
-  --bg-soft: #F6F1DE;
+  --bg: #F8F6EF;
+  --bg-soft: #FFFBE9;
   --surface: #FFFFFF;
-  --surface-2: #FBF8EE;
-  --line: #E6E1D2;
-  --line-strong: #C9D8CC;
-  --text: #2F3A33;
+  --surface-2: #FCFAF2;
+  --line: #E7E2D6;
+  --line-strong: #D4DDD5;
+  --text: #3F3F3F;
   --text-strong: #112015;
   --muted: #696969;
   --primary: #5C9269;
   --primary-dark: #1D4026;
-  --primary-soft: #EAF4EC;
+  --primary-soft: #EEF6F0;
   --primary-text: #1D4026;
   --danger: #D95C5C;
   --danger-soft: #FBECEC;
   --danger-text: #C03939;
-  --warn-soft: #FFF6DD;
-  --warn-text: #A06800;
-  --blue-soft: #EDF5F1;
-  --blue-text: #3E7D63;
-  --gray-soft: #F5F3EA;
-  --sidebar-bg: #112015;
-  --sidebar-text: #D7E6DA;
-  --sidebar-hover: rgba(153, 199, 163, 0.12);
-  --sidebar-active: rgba(153, 199, 163, 0.2);
-  --sidebar-active-text: #CFE8D5;
-  --sidebar-line: rgba(153, 199, 163, 0.2);
-  --th-bg: #F7F5EA;
-  --row-hover: #FAFAF4;
+  --warn-soft: #FFF8E6;
+  --warn-text: #9A6A1A;
+  --blue-soft: #F1F7F4;
+  --blue-text: #4F7F68;
+  --gray-soft: #F6F4EC;
+  --sidebar-bg: #1D4026;
+  --sidebar-text: #E8F1E9;
+  --sidebar-hover: rgba(255, 251, 233, 0.08);
+  --sidebar-active: #5C9269;
+  --sidebar-active-text: #FFFFFF;
+  --sidebar-line: rgba(255, 251, 233, 0.16);
+  --th-bg: #FBF9F1;
+  --row-hover: #FAFAF6;
   --input-bg: #FFFFFF;
-  --input-border: #D5DDD4;
+  --input-border: #D7DED6;
   --shadow: 0 2px 6px rgba(17, 32, 21, 0.04), 0 10px 24px rgba(17, 32, 21, 0.05);
-  --dash: #D8E2D8;
+  --dash: #DCE5DC;
   --accent-grad: linear-gradient(135deg, #5C9269, #1D4026);
   --radius: 14px;
 }
@@ -137,7 +137,7 @@ h1,h2,h3,h4,p { margin: 0; }
   transition: all .15s ease; border: 1px solid transparent;
 }
 .nav-link:hover { background: var(--sidebar-hover); color: #fff; }
-.nav-link.active { background: var(--sidebar-active); color: var(--sidebar-active-text); border-color: rgba(153,199,163,0.28); font-weight: 600; }
+.nav-link.active { background: var(--sidebar-active); color: var(--sidebar-active-text); border-color: transparent; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
 .nav-icon { width: 20px; text-align: center; font-size: 15px; }
 .sidebar-footer { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--sidebar-line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .user-box { display: flex; align-items: center; gap: 10px; min-width: 0; }
