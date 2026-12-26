@@ -1,4 +1,4 @@
-// Self-contained in-memory demo adapter for the live Vercel demo.
+﻿// Self-contained in-memory demo adapter for the live Vercel demo.
 // Activated automatically when VITE_API_URL is not set on a deployed host.
 // Set VITE_API_URL to your real backend origin to switch back to the live API.
 
@@ -25,22 +25,22 @@ const categories = ['Starters', 'Main Course', 'Breads', 'Rice & Biryani', 'Beve
 const catId = (name) => categories.find(c => c.name === name)?._id;
 
 const menuRaw = [
-  ['Paneer Tikka', 'Starters', 220, 'veg', 'Tandoor'],
-  ['Veg Manchurian', 'Starters', 180, 'veg', 'Chinese'],
-  ['Chicken Wings', 'Starters', 260, 'non-veg', 'Main Kitchen'],
-  ['Butter Chicken', 'Main Course', 320, 'non-veg', 'Main Kitchen'],
-  ['Paneer Butter Masala', 'Main Course', 260, 'veg', 'Main Kitchen'],
-  ['Dal Tadka', 'Main Course', 160, 'veg', 'Main Kitchen'],
-  ['Butter Naan', 'Breads', 45, 'veg', 'Tandoor'],
-  ['Garlic Naan', 'Breads', 60, 'veg', 'Tandoor'],
-  ['Veg Biryani', 'Rice & Biryani', 220, 'veg', 'Main Kitchen'],
-  ['Chicken Biryani', 'Rice & Biryani', 280, 'non-veg', 'Main Kitchen'],
-  ['Masala Chai', 'Beverages', 40, 'veg', 'Beverage'],
-  ['Cold Coffee', 'Beverages', 120, 'veg', 'Beverage'],
-  ['Gulab Jamun', 'Desserts', 90, 'veg', 'Dessert'],
+  ['Paneer Tikka', 'Starters', 220, 'veg', 'Tandoor', 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500&h=400&fit=crop'],
+  ['Veg Manchurian', 'Starters', 180, 'veg', 'Chinese', 'https://images.unsplash.com/photo-1525755662778-989d0524087e?w=500&h=400&fit=crop'],
+  ['Chicken Wings', 'Starters', 260, 'non-veg', 'Main Kitchen', 'https://images.unsplash.com/photo-1608039755401-742074f0548d?w=500&h=400&fit=crop'],
+  ['Butter Chicken', 'Main Course', 320, 'non-veg', 'Main Kitchen', 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500&h=400&fit=crop'],
+  ['Paneer Butter Masala', 'Main Course', 260, 'veg', 'Main Kitchen', 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500&h=400&fit=crop'],
+  ['Dal Tadka', 'Main Course', 160, 'veg', 'Main Kitchen', 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&h=400&fit=crop'],
+  ['Butter Naan', 'Breads', 45, 'veg', 'Tandoor', 'https://images.unsplash.com/photo-1600628421055-4d30de868b8f?w=500&h=400&fit=crop'],
+  ['Garlic Naan', 'Breads', 60, 'veg', 'Tandoor', 'https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=500&h=400&fit=crop'],
+  ['Veg Biryani', 'Rice & Biryani', 220, 'veg', 'Main Kitchen', 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&h=400&fit=crop'],
+  ['Chicken Biryani', 'Rice & Biryani', 280, 'non-veg', 'Main Kitchen', 'https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=500&h=400&fit=crop'],
+  ['Masala Chai', 'Beverages', 40, 'veg', 'Beverage', 'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=500&h=400&fit=crop'],
+  ['Cold Coffee', 'Beverages', 120, 'veg', 'Beverage', 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&h=400&fit=crop'],
+  ['Gulab Jamun', 'Desserts', 90, 'veg', 'Dessert', 'https://images.unsplash.com/photo-1666190050431-7778f09f1ae3?w=500&h=400&fit=crop'],
 ];
-const menu = menuRaw.map(([name, category, price, type, station], i) => ({
-  _id: 'men' + (i + 1), name, category: catId(category), price, type, station, taxPercent: 5, isAvailable: true,
+const menu = menuRaw.map(([name, category, price, type, station, image], i) => ({
+  _id: 'men' + (i + 1), name, category: catId(category), price, type, station, image, taxPercent: 5, isAvailable: true,
 }));
 
 const tables = [
@@ -404,3 +404,4 @@ export function demoAdapter(config) {
   }
   return fail(config, 404, `Demo endpoint not found: ${method.toUpperCase()} ${url}`);
 }
+

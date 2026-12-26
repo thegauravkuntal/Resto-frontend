@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import api from '../api';
 import BillModal from '../components/BillModal';
 
-const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const inr = (n) => 'â‚¹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
 export default function POS() {
   const [categories, setCategories] = useState([]);
@@ -114,12 +114,12 @@ export default function POS() {
             {orderType === 'dine-in' && (
               <select className="input" style={{ maxWidth: 210 }} value={tableId} onChange={(e) => setTableId(e.target.value)} required>
                 <option value="">Select Table *</option>
-                {tables.filter(t => t.status === 'available' || t._id === tableId).map(t => <option key={t._id} value={t._id}>Table {t.name} · {t.floor}</option>)}
+                {tables.filter(t => t.status === 'available' || t._id === tableId).map(t => <option key={t._id} value={t._id}>Table {t.name} Â· {t.floor}</option>)}
               </select>
             )}
             <select className="input" value={customerId} onChange={(e) => setCustomerId(e.target.value)}>
               <option value="">Walk-in Customer</option>
-              {customers.map(c => <option key={c._id} value={c._id}>{c.name}{c.phone ? ' · ' + c.phone : ''}</option>)}
+              {customers.map(c => <option key={c._id} value={c._id}>{c.name}{c.phone ? ' Â· ' + c.phone : ''}</option>)}
             </select>
           </div>
           <div className="cat-pills">
@@ -128,12 +128,13 @@ export default function POS() {
           </div>
           <div className="menu-grid">
             {filtered.map(it => (
-              <div className="menu-card" key={it._id} onClick={() => add(it)}>
-                <div>
+              <div className="menu-card" key={it._id} onClick={() => add(it)} style={{ padding: 0, overflow: 'hidden' }}>
+                {it.image ? <img src={it.image} alt={it.name} style={{ width: '100%', height: 120, objectFit: 'cover', display: 'block' }} loading="lazy" /> : <div style={{ width: '100%', height: 120, background: 'var(--gray-soft)', display: 'grid', placeItems: 'center', color: 'var(--muted)', fontSize: 12 }}>No Image</div>}
+                <div style={{ padding: 12 }}>
                   <div className="name"><span className={'veg-dot' + (it.type === 'non-veg' ? ' non' : '')} />{it.name}</div>
                   <div className="meta">{it.category?.name} · {it.station}</div>
+                  <div className="price">{inr(it.price)}</div>
                 </div>
-                <div className="price">{inr(it.price)}</div>
               </div>
             ))}
             {filtered.length === 0 && <div className="empty" style={{ gridColumn: '1/-1' }}>No items found. Add menu items in Menu section.</div>}
@@ -142,7 +143,7 @@ export default function POS() {
 
         <div className="pos-cart" ref={cartRef}>
           <div className="cart-header">
-            <h3>Current Order · <span style={{ textTransform: 'capitalize' }}>{orderType}</span></h3>
+            <h3>Current Order Â· <span style={{ textTransform: 'capitalize' }}>{orderType}</span></h3>
             {orderType === 'dine-in' && tableId
               ? <span className="badge badge-blue" style={{ marginTop: 6 }}>Table {tables.find(t => t._id === tableId)?.name || ''}</span>
               : orderType === 'dine-in' && <span className="badge badge-yellow" style={{ marginTop: 6 }}>Select a table</span>}
@@ -152,11 +153,11 @@ export default function POS() {
               <div className="cart-item" key={x._key}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div className="ci-name">{x.name}</div>
-                  <div className="ci-price">{inr(x.price)} × {x.qty} = {inr(x.price * x.qty)}</div>
+                  <div className="ci-price">{inr(x.price)} Ã— {x.qty} = {inr(x.price * x.qty)}</div>
                   <input className="input" style={{ padding: '4px 8px', fontSize: 11, marginTop: 6 }} placeholder="Item note (optional)" value={x.notes} onChange={(e) => setItemNote(x._key, e.target.value)} />
                 </div>
                 <div className="qty-ctrl">
-                  <button className="qty-btn" onClick={() => changeQty(x._key, -1)}>−</button>
+                  <button className="qty-btn" onClick={() => changeQty(x._key, -1)}>âˆ’</button>
                   <strong style={{ fontSize: 13 }}>{x.qty}</strong>
                   <button className="qty-btn" onClick={() => changeQty(x._key, 1)}>+</button>
                 </div>
@@ -167,13 +168,13 @@ export default function POS() {
             <div className="cart-row"><span>Subtotal</span><span>{inr(subtotal)}</span></div>
             <div className="cart-row"><span>Tax</span><span>{inr(tax)}</span></div>
             {serviceCharge > 0 && <div className="cart-row"><span>Service Charge</span><span>{inr(serviceCharge)}</span></div>}
-            <div className="cart-row"><span>Discount (₹)</span><input className="input" type="number" min="0" style={{ width: 90, padding: '4px 8px', textAlign: 'right' }} value={discount} onChange={(e) => setDiscount(e.target.value)} /></div>
+            <div className="cart-row"><span>Discount (â‚¹)</span><input className="input" type="number" min="0" style={{ width: 90, padding: '4px 8px', textAlign: 'right' }} value={discount} onChange={(e) => setDiscount(e.target.value)} /></div>
             <div className="cart-row total"><span>Total</span><span>{inr(total)}</span></div>
           </div>
           <div className="cart-actions">
             <input className="input" placeholder="Order instructions (optional)" value={notes} onChange={(e) => setNotes(e.target.value)} />
             <button className="btn btn-secondary" disabled={!cart.length || saving} onClick={() => placeOrder(false)}>Send to Kitchen (Running Order)</button>
-            <button className="btn" disabled={!cart.length || saving} onClick={() => setCheckout(true)}>Bill &amp; Settle · {inr(total)}</button>
+            <button className="btn" disabled={!cart.length || saving} onClick={() => setCheckout(true)}>Bill &amp; Settle Â· {inr(total)}</button>
           </div>
         </div>
       </div>
@@ -188,7 +189,7 @@ export default function POS() {
 
       {checkout && <div className="modal-backdrop" onClick={() => setCheckout(false)}>
         <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
-          <div className="modal-header"><h3>Settle Bill</h3><button className="btn btn-secondary btn-sm" onClick={() => setCheckout(false)}>✕</button></div>
+          <div className="modal-header"><h3>Settle Bill</h3><button className="btn btn-secondary btn-sm" onClick={() => setCheckout(false)}>âœ•</button></div>
           <div className="modal-body">
             <div className="cart-row total" style={{ marginBottom: 16 }}><span>Payable</span><span>{inr(total)}</span></div>
             <div className="field"><label>Payment Mode</label>
@@ -206,7 +207,7 @@ export default function POS() {
 
       {receipt && !bill && <div className="modal-backdrop" onClick={() => setReceipt(null)}>
         <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
-          <div className="modal-header"><h3>Order Created · {receipt.orderNo}</h3><button className="btn btn-secondary btn-sm" onClick={() => setReceipt(null)}>✕</button></div>
+          <div className="modal-header"><h3>Order Created Â· {receipt.orderNo}</h3><button className="btn btn-secondary btn-sm" onClick={() => setReceipt(null)}>âœ•</button></div>
           <div className="modal-body">
             <div style={{ textAlign: 'center', marginBottom: 14 }}>
               <div style={{ fontWeight: 800, fontSize: 18 }}>{settings.outletName || 'Restrosoft'}</div>
@@ -234,3 +235,4 @@ export default function POS() {
     </div>
   );
 }
+

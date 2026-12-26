@@ -24,7 +24,7 @@
   --blue-soft: #F7F2EE;
   --blue-text: #8B5A3C;
   --gray-soft: #F6F1EC;
-  --sidebar-bg: #4A2F22;
+  --sidebar-bg: #6B4C3A;
   --sidebar-text: #EEDFD2;
   --sidebar-hover: rgba(255, 248, 240, 0.08);
   --sidebar-active: #8B5A3C;
@@ -584,6 +584,7 @@ tr:hover td { background: var(--row-hover); }
   .cart-row.total { font-size: 16px; }
   .login-features { grid-template-columns: 1fr; }
 }
+
 
 
 
