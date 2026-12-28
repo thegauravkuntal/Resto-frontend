@@ -33,12 +33,12 @@ export default function Login() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <div className="brand-mark">R</div>
           <div>
-            <div style={{ fontSize: 22, fontWeight: 800, color: '#FFFBE9' }}>Restrosoft</div>
-            <div style={{ fontSize: 10, letterSpacing: 1.5, color: '#D2A97A' }}>AIVENSYS SOFTWARE SOLUTIONS</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#FFFFFF' }}>Restrosoft</div>
+            <div style={{ fontSize: 10, letterSpacing: 1.5, color: '#EF9A9A' }}>AIVENSYS SOFTWARE SOLUTIONS</div>
           </div>
         </div>
         <div>
-          <div style={{ display: 'inline-block', padding: '7px 14px', borderRadius: 999, background: 'rgba(210,169,122,0.14)', border: '1px solid rgba(210,169,122,0.28)', color: '#F2E4D6', fontSize: 11, fontWeight: 700, letterSpacing: 0.8, marginBottom: 18 }}>
+          <div style={{ display: 'inline-block', padding: '7px 14px', borderRadius: 999, background: 'rgba(211,47,47,0.10)', border: '1px solid rgba(211,47,47,0.25)', color: '#FFEBEE', fontSize: 11, fontWeight: 700, letterSpacing: 0.8, marginBottom: 18 }}>
             BUILT FOR RESTAURANTS Â· CAFÃ‰S Â· QSRs Â· BAKERIES Â· CLOUD KITCHENS Â· FOOD COURTS
           </div>
           <h1>One platform.<br />Every restaurant operation.</h1>
@@ -52,7 +52,7 @@ export default function Login() {
             <div className="login-feature">ðŸ“Š Reports &amp; Control</div>
           </div>
         </div>
-        <div style={{ fontSize: 12, color: '#D2A97A' }}>Innovate beyond limits Â· AIVENSYS</div>
+        <div style={{ fontSize: 12, color: '#EF9A9A' }}>Innovate beyond limits Â· AIVENSYS</div>
       </div>
       <div className="login-panel">
         <div className="theme-toggle">

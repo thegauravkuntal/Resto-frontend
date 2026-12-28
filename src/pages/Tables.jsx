@@ -32,7 +32,7 @@ export default function Tables() {
     if (!el) return window.print();
     const w = window.open('', '_blank', 'width=520,height=700');
     w.document.write(`<!doctype html><html><head><title>Table QR - ${qrTable?.name || ''}</title>
-      <style>body{font-family:Arial,sans-serif;padding:24px;color:#2C1810}.card{max-width:360px;margin:0 auto;border:2px solid #8B5A3C;border-radius:18px;padding:28px;text-align:center}.brand{font-size:14px;letter-spacing:1px;color:#8B5A3C;font-weight:700;text-transform:uppercase}.outlet{font-size:24px;font-weight:800;margin:8px 0 4px}.table{font-size:34px;font-weight:800;margin:14px 0;color:#5C331F}.meta{color:#696969;margin-bottom:14px}img{width:240px;height:240px}.link{font-size:11px;color:#696969;word-break:break-all;margin-top:12px}.foot{margin-top:14px;font-size:13px;color:#8B5A3C;font-weight:600}</style>
+      <style>body{font-family:Arial,sans-serif;padding:24px;color:#1A1A1A}.card{max-width:360px;margin:0 auto;border:2px solid #D32F2F;border-radius:18px;padding:28px;text-align:center}.brand{font-size:14px;letter-spacing:1px;color:#D32F2F;font-weight:700;text-transform:uppercase}.outlet{font-size:24px;font-weight:800;margin:8px 0 4px}.table{font-size:34px;font-weight:800;margin:14px 0;color:#B71C1C}.meta{color:#696969;margin-bottom:14px}img{width:240px;height:240px}.link{font-size:11px;color:#696969;word-break:break-all;margin-top:12px}.foot{margin-top:14px;font-size:13px;color:#D32F2F;font-weight:600}</style>
       </head><body>${el.innerHTML}<script>window.onload=()=>{window.print();setTimeout(()=>window.close(),300);}</script></body></html>`);
     w.document.close();
   };
