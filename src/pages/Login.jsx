@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -39,25 +39,25 @@ export default function Login() {
         </div>
         <div>
           <div style={{ display: 'inline-block', padding: '7px 14px', borderRadius: 999, background: 'rgba(122,31,43,0.10)', border: '1px solid rgba(122,31,43,0.25)', color: '#F8EEEE', fontSize: 11, fontWeight: 700, letterSpacing: 0.8, marginBottom: 18 }}>
-            BUILT FOR RESTAURANTS Â· CAFÃ‰S Â· QSRs Â· BAKERIES Â· CLOUD KITCHENS Â· FOOD COURTS
+            BUILT FOR RESTAURANTS · CAFÉS · QSRs · BAKERIES · CLOUD KITCHENS · FOOD COURTS
           </div>
           <h1>One platform.<br />Every restaurant operation.</h1>
-          <p>A unified operating system for front desk, service team, kitchen and management â€” designed to keep daily work organised and business information within reach.</p>
+          <p>A unified operating system for front desk, service team, kitchen and management — designed to keep daily work organised and business information within reach.</p>
           <div className="login-features">
-            <div className="login-feature">â‚¹ POS Billing &amp; Payments</div>
-            <div className="login-feature">â–¦ Tables &amp; QR Management</div>
-            <div className="login-feature">ðŸ³ Kitchen &amp; KOT</div>
-            <div className="login-feature">ðŸ“¦ Inventory &amp; Purchase</div>
-            <div className="login-feature">ðŸ‘¤ Customers &amp; Loyalty</div>
-            <div className="login-feature">ðŸ“Š Reports &amp; Control</div>
+            <div className="login-feature">₹ POS Billing &amp; Payments</div>
+            <div className="login-feature">▦ Tables &amp; QR Management</div>
+            <div className="login-feature">🍳 Kitchen &amp; KOT</div>
+            <div className="login-feature">📦 Inventory &amp; Purchase</div>
+            <div className="login-feature">👤 Customers &amp; Loyalty</div>
+            <div className="login-feature">📊 Reports &amp; Control</div>
           </div>
         </div>
-        <div style={{ fontSize: 12, color: '#D7A7AE' }}>Innovate beyond limits Â· AIVENSYS</div>
+        <div style={{ fontSize: 12, color: '#D7A7AE' }}>Innovate beyond limits · AIVENSYS</div>
       </div>
       <div className="login-panel">
         <div className="theme-toggle">
-          <button className={'theme-btn' + (theme === 'light' ? ' active' : '')} onClick={() => setTheme('light')}>â˜€ Light</button>
-          <button className={'theme-btn' + (theme === 'dark' ? ' active' : '')} onClick={() => setTheme('dark')}>â˜¾ Dark</button>
+          <button className={'theme-btn' + (theme === 'light' ? ' active' : '')} onClick={() => setTheme('light')}>☀ Light</button>
+          <button className={'theme-btn' + (theme === 'dark' ? ' active' : '')} onClick={() => setTheme('dark')}>☾ Dark</button>
         </div>
         <div className="login-card">
           <h2>Welcome back</h2>

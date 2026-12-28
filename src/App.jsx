@@ -16,6 +16,8 @@ import Settings from './pages/Settings';
 import Waiter from './pages/Waiter';
 import StaffAttendance from './pages/StaffAttendance';
 import OnlineOrders from './pages/OnlineOrders';
+import Offers from './pages/Offers';
+import DayClose from './pages/DayClose';
 
 function Protected({ children }) {
   const { user } = useAuth();
@@ -46,12 +48,14 @@ export default function App() {
         <Route path="kitchen" element={<RoleRoute roles={staffRoles}><Kitchen /></RoleRoute>} />
         <Route path="tables" element={<RoleRoute roles={[...staffRoles, 'waiter']}><Tables /></RoleRoute>} />
         <Route path="menu" element={<RoleRoute roles={staffRoles}><Menu /></RoleRoute>} />
+        <Route path="offers" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Offers /></RoleRoute>} />
         <Route path="customers" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Customers /></RoleRoute>} />
         <Route path="inventory" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Inventory /></RoleRoute>} />
         <Route path="reservations" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Reservations /></RoleRoute>} />
         <Route path="online-orders" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><OnlineOrders /></RoleRoute>} />
         <Route path="staff" element={<RoleRoute roles={['owner', 'manager']}><StaffAttendance /></RoleRoute>} />
         <Route path="reports" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><Reports /></RoleRoute>} />
+        <Route path="day-close" element={<RoleRoute roles={['owner', 'manager', 'cashier']}><DayClose /></RoleRoute>} />
         <Route path="settings" element={<RoleRoute roles={['owner', 'manager']}><Settings /></RoleRoute>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

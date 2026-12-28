@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 /* Restrosoft UI Guide palette: Maroon, White, Soft grey, Success green, Dark text */
 :root,
@@ -348,6 +348,46 @@ tr:hover td { background: var(--row-hover); }
 .section-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
 .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
+/* Advanced billing / KDS / alerts — palette stays maroon, white, soft grey */
+.nav-alert { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #E53935; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.alert-pill { font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 999px; background: var(--danger-soft); color: var(--danger-text); border: 1px solid var(--line); }
+.alert-pill:hover { background: var(--primary); color: #fff; }
+.alert-error { background: var(--danger-soft); color: var(--danger-text); border: 1px solid var(--line-strong); padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.alert-success { background: var(--success-soft); color: var(--success); border: 1px solid var(--line); padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.success-text { color: var(--success) !important; font-weight: 700; }
+.danger-text { color: var(--danger-text) !important; font-weight: 700; }
+.section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+.link-btn { border: none; background: none; padding: 0; color: var(--primary-text); font-size: 12px; font-weight: 700; text-decoration: underline; }
+.link-btn:hover { color: var(--primary-dark); }
+.link-btn.danger { color: var(--danger-text); }
+
+.mini-count-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.mini-count { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-align: left; display: flex; flex-direction: column; gap: 3px; }
+.mini-count span { font-family: 'Sora', sans-serif; font-size: 19px; font-weight: 800; color: var(--text-strong); }
+.mini-count small { font-size: 11px; color: var(--muted); font-weight: 600; }
+button.mini-count { cursor: pointer; transition: border-color .15s, background .15s; }
+button.mini-count:hover { border-color: var(--primary); }
+button.mini-count.active { background: var(--primary-soft); border-color: var(--primary); }
+button.mini-count.active span { color: var(--primary-text); }
+
+.pos-top-panel { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+.pos-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.menu-card-icon { width: 100%; height: 78px; border-radius: 10px 10px 0 0; background: var(--bg-soft); display: grid; place-items: center; font-size: 40px; border-bottom: 1px solid var(--line); }
+.menu-variant-tag { position: absolute; top: 8px; right: 8px; font-size: 10px; font-weight: 700; background: var(--primary); color: #fff; padding: 3px 8px; border-radius: 999px; }
+.option-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-soft); margin-bottom: 8px; cursor: pointer; font-size: 13px; }
+.option-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+.held-row, .payment-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px dashed var(--dash); }
+.held-row:last-child, .payment-row:last-child { border-bottom: none; }
+.payment-row .input { min-width: 0; }
+.payment-row .input:nth-child(2) { max-width: 150px; }
+
+.kds-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.kds-column { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.kds-col-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 800; color: var(--text-strong); }
+.kds-col-body { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+.kot-overdue { border-color: var(--danger) !important; }
+
 /* Dashboard design language: white page, soft grey boxes */
 @keyframes hzIn {
   from { opacity: 0; transform: translateY(14px); }
@@ -471,8 +511,9 @@ tr:hover td { background: var(--row-hover); }
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hz-mini-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-2, .grid-2-equal, .pos-layout { grid-template-columns: minmax(0, 1fr) !important; }
-  .stats-grid > *, .hz-mini-row > *, .grid-2 > *, .grid-2-equal > *, .pos-layout > * { min-width: 0; }
+  .grid-2, .grid-2-equal, .pos-layout, .kds-board { grid-template-columns: minmax(0, 1fr) !important; }
+  .stats-grid > *, .hz-mini-row > *, .grid-2 > *, .grid-2-equal > *, .pos-layout > *, .kds-board > * { min-width: 0; }
+  .pos-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .login-page { grid-template-columns: minmax(0, 1fr); }
   .login-hero { padding: 32px; }
   .login-hero h1 { font-size: 34px; }
@@ -554,6 +595,11 @@ tr:hover td { background: var(--row-hover); }
   .table-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px; }
   .table-card { padding: 14px; }
   .kot-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+  .pos-meta-grid { grid-template-columns: 1fr; }
+  .mini-count-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kds-board { gap: 12px; }
+  .topbar-right .alert-pill { display: none; }
+  .held-row, .payment-row { flex-wrap: wrap; }
   .kot-footer { flex-wrap: wrap; }
   .kot-footer .btn { flex: 1; justify-content: center; }
   .modal-backdrop { padding: 10px; align-items: flex-end; }

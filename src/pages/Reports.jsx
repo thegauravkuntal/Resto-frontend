@@ -1,165 +1,133 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
+import { csvDownload, inr, round2 } from '../utils/format';
 
-const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
-
-const TYPE_COLORS = {
-  'dine-in': ['#34d399', '#0d9488'],
-  'takeaway': ['#f59e0b', '#ea580c'],
-  'delivery': ['#38bdf8', '#2563eb'],
-  'online': ['#d946ef', '#9333ea'],
-};
-
-const Donut = ({ segments, total }) => {
-  const sum = segments.reduce((s, x) => s + x.value, 0) || 1;
-  const size = 160, stroke = 16;
-  const radius = (size - stroke) / 2;
-  const circ = 2 * Math.PI * radius;
-  let offset = 0;
-  return (
-    <div style={{ position: 'relative', width: size, height: size }}>
-      <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--hz-track)" strokeWidth={stroke} />
-        {segments.map((s) => {
-          const len = (s.value / sum) * circ;
-          const el = <circle key={s.label} cx={size / 2} cy={size / 2} r={radius} fill="none"
-            stroke={s.color} strokeWidth={stroke} strokeDasharray={`${len} ${circ - len}`}
-            strokeDashoffset={-offset} strokeLinecap="round" />;
-          offset += len;
-          return el;
-        })}
-      </svg>
-      <div className="hz-donut-center">
-        <div className="hz-donut-total">{total}</div>
-        <div className="hz-donut-cap">Orders</div>
-      </div>
-    </div>
-  );
-};
+const KINDS = [
+  ['sales', 'Sales Report'],
+  ['orders', 'Order Register'],
+  ['items', 'Item Sales'],
+  ['tax', 'GST / Tax Summary'],
+  ['payments', 'Payment Breakdown'],
+  ['discounts', 'Discounts & Coupons'],
+  ['staff', 'Staff Performance'],
+];
 
 export default function Reports() {
-  const [data, setData] = useState(null);
+  const [kind, setKind] = useState('sales');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const [type, setType] = useState('all');
+  const [payment, setPayment] = useState('all');
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+
   const load = () => {
-    const q = new URLSearchParams();
+    const q = new URLSearchParams({ type: kind });
     if (from) q.set('from', from);
     if (to) q.set('to', to);
-    api.get(`/dashboard/reports?${q}`).then(r => setData(r.data)).catch(() => {});
+    if (type !== 'all') q.set('orderType', type);
+    if (payment !== 'all') q.set('payment', payment);
+    api.get(`/dashboard/reports?${q}`).then(r => setData(r.data)).catch(() => setError('Unable to load report'));
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [kind]);
 
-  const typeEntries = data ? Object.entries(data.byType) : [];
-  const typeTotal = typeEntries.reduce((s, [, v]) => s + Number(v || 0), 0);
-  const typeSegments = typeEntries.map(([k, v]) => ({
-    label: k,
-    value: Number(v || 0),
-    color: (TYPE_COLORS[k] || ['#34d399', '#0d9488'])[0],
-  }));
-  const topItems = data?.topItems || [];
-  const maxItem = Math.max(...topItems.map(x => x.amount), 1);
-  const barColors = ['hz-bar-emerald', 'hz-bar-sky', 'hz-bar-amber', 'hz-bar-purple', 'hz-bar-emerald', 'hz-bar-sky'];
+  const t = data?.totals || {};
+  const sales = t.sales ?? data?.totalSales ?? 0;
+  const tax = t.tax ?? data?.totalTax ?? 0;
+  const discount = t.discount ?? data?.totalDiscount ?? 0;
+  const orders = t.orders ?? data?.orderCount ?? 0;
+  const avgBill = t.avgBill ?? (orders ? round2(sales / orders) : 0);
+  const maxItem = Math.max(...(data?.topItems || []).map(x => Number(x.amount || 0)), 1);
+
+  const exportCsv = () => {
+    if (!data?.rows?.length) return;
+    csvDownload(`restrosoft-${kind}-${from || 'all'}-${to || 'today'}.csv`, [data.headers, ...data.rows]);
+  };
 
   return (
     <div id="print-report">
       <div className="page-header">
         <div>
-          <h1 className="page-title">Reports <span className="neon-text">&amp; Control</span></h1>
-          <p className="page-sub">Sales summaries, tax, payment reports, item performance and day-end view.</p>
+          <h1 className="page-title">Reports &amp; Control</h1>
+          <p className="page-sub">Sales, GST, payment modes, item movement, discount ledger and staff performance.</p>
         </div>
         <div className="header-actions">
-          <input className="input" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-          <input className="input" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
-          <button className="btn" onClick={load}>Generate</button>
-          <button className="btn btn-secondary" onClick={() => window.print()}>Print</button>
+          <button className="btn btn-secondary" onClick={exportCsv} disabled={!data?.rows?.length}>Export CSV</button>
+          <button className="btn btn-secondary" onClick={() => window.print()}>Print Report</button>
         </div>
       </div>
 
-      {!data ? <div className="hz-panel" style={{ textAlign: 'center', padding: 60 }}>Loading...</div> : <>
-        <div className="stats-grid">
-          <div className="hz-stat" style={{ animation: 'hzIn .5s ease 0s both' }}>
-            <div className="hz-stat-glow hz-emerald" /><div className="hz-stat-orb" />
-            <div className="hz-stat-inner">
-              <div className="hz-stat-top"><div className="hz-icon hz-emerald">₹</div><span className="hz-live">▲ Total</span></div>
-              <div className="hz-value">{inr(data.totalSales)}</div>
-              <div className="hz-label">Total Sales · {data.orderCount} orders</div>
-            </div>
-          </div>
-          <div className="hz-stat" style={{ animation: 'hzIn .5s ease .08s both' }}>
-            <div className="hz-stat-glow hz-sky" /><div className="hz-stat-orb" />
-            <div className="hz-stat-inner">
-              <div className="hz-stat-top"><div className="hz-icon hz-sky">▤</div><span className="hz-live">▲ Avg</span></div>
-              <div className="hz-value">{inr(data.avgBill)}</div>
-              <div className="hz-label">Average Bill</div>
-            </div>
-          </div>
-          <div className="hz-stat" style={{ animation: 'hzIn .5s ease .16s both' }}>
-            <div className="hz-stat-glow hz-purple" /><div className="hz-stat-orb" />
-            <div className="hz-stat-inner">
-              <div className="hz-stat-top"><div className="hz-icon hz-purple">%</div><span className="hz-live">▲ Tax</span></div>
-              <div className="hz-value">{inr(data.totalTax)}</div>
-              <div className="hz-label">Tax Collected</div>
-            </div>
-          </div>
-          <div className="hz-stat" style={{ animation: 'hzIn .5s ease .24s both' }}>
-            <div className="hz-stat-glow hz-amber" /><div className="hz-stat-orb" />
-            <div className="hz-stat-inner">
-              <div className="hz-stat-top"><div className="hz-icon hz-amber">−</div><span className="hz-live">▲ Offers</span></div>
-              <div className="hz-value">{inr(data.totalDiscount)}</div>
-              <div className="hz-label">Discounts Given</div>
-            </div>
-          </div>
+      <div className="toolbar chip-row" style={{ marginBottom: 16 }}>
+        {KINDS.map(([k, label]) => <button key={k} className={'pill' + (kind === k ? ' active' : '')} onClick={() => setKind(k)}>{label}</button>)}
+      </div>
+
+      <div className="toolbar">
+        <input className="input" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+        <input className="input" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+        <select className="input" value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="all">All Order Types</option><option value="dine-in">Dine-in</option><option value="takeaway">Takeaway</option><option value="delivery">Delivery</option><option value="online">Online</option>
+        </select>
+        <select className="input" value={payment} onChange={(e) => setPayment(e.target.value)}>
+          <option value="all">All Payments</option><option value="cash">Cash</option><option value="upi">UPI</option><option value="card">Card</option><option value="wallet">Wallet</option><option value="credit">Credit</option>
+        </select>
+        <button className="btn" onClick={load}>Generate Report</button>
+        <button className="btn btn-secondary" onClick={() => { setFrom(''); setTo(''); setType('all'); setPayment('all'); setTimeout(load, 0); }}>Clear</button>
+      </div>
+
+      {error && <div className="alert-error mb-16">{error}</div>}
+      {!data ? <div className="card card-body">Loading report...</div> : <>
+        <div className="mini-count-row">
+          <div className="mini-count"><span>{inr(sales)}</span><small>Net Sales</small></div>
+          <div className="mini-count"><span>{orders}</span><small>{kind === 'items' ? 'Items' : 'Orders / Entries'}</small></div>
+          <div className="mini-count"><span>{inr(avgBill)}</span><small>Average Bill</small></div>
+          <div className="mini-count"><span>{inr(tax)}</span><small>Tax Collected</small></div>
+          <div className="mini-count"><span>{inr(discount)}</span><small>Discounts</small></div>
+          {t.qty !== undefined && <div className="mini-count"><span>{t.qty}</span><small>Qty Sold</small></div>}
         </div>
 
-        <div className="grid-2">
-          <div className="hz-panel">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
-              <div>
-                <div className="hz-panel-title"><span style={{ color: '#d946ef' }}>▤</span> Top Selling Items</div>
-                <div className="hz-panel-sub">Revenue by menu item in selected period</div>
-              </div>
-              <div className="hz-legend"><span><i className="hz-dot" style={{ background: '#34d399' }} /> Sales</span></div>
-            </div>
-            {topItems.length === 0 ? <div className="empty">No sales in this period</div> : (
-              <div className="hz-bars">
-                {topItems.slice(0, 8).map((it, i) => (
-                  <div className="hz-bar-col" key={it.name} title={`${it.name}: ${inr(it.amount)} (${it.qty} sold)`}>
-                    <div className="hz-bar-val">{inr(it.amount)}</div>
-                    <div className={'hz-bar ' + barColors[i % barColors.length]}
-                      style={{ height: `${Math.max(4, (it.amount / maxItem) * 100)}%` }} />
-                    <div className="hz-bar-label" style={{ maxWidth: 90, overflow: 'hidden', textOverflow: 'ellipsis' }}>{it.name}</div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="hz-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div className="hz-panel-title" style={{ alignSelf: 'flex-start', marginBottom: 14 }}>
-              <span style={{ color: '#d946ef' }}>◉</span> Sales by Order Type
-            </div>
-            {typeEntries.length === 0 ? <div className="empty">No data</div> : (
-              <div className="hz-donut-wrap">
-                <Donut segments={typeSegments} total={inr(typeTotal)} />
-                <div className="hz-legend" style={{ justifyContent: 'center', marginTop: 16 }}>
-                  {typeEntries.map(([k, v]) => (
-                    <div key={k} style={{ textAlign: 'center' }}>
-                      <div style={{ color: (TYPE_COLORS[k] || ['#34d399'])[0], fontWeight: 800, fontSize: 18 }}>{inr(v)}</div>
-                      <div style={{ textTransform: 'capitalize' }}>{k}</div>
-                    </div>
-                  ))}
+        {(kind === 'sales' || kind === 'items') && data.topItems?.length > 0 && <div className="card" style={{ marginBottom: 16 }}>
+          <div className="card-header"><div className="card-title">Top Selling Items</div><span className="muted" style={{ fontSize: 12 }}>Revenue by item</span></div>
+          <div className="card-body">
+            <div className="hz-bars">
+              {data.topItems.slice(0, 8).map((it) => (
+                <div className="hz-bar-col" key={it.name} title={`${it.name}: ${inr(it.amount)} (${it.qty} sold)`}>
+                  <div className="hz-bar-val">{inr(it.amount)}</div>
+                  <div className="hz-bar" style={{ height: `${Math.max(4, (Number(it.amount || 0) / maxItem) * 100)}%`, background: 'var(--primary)' }} />
+                  <div className="hz-bar-label" title={it.name}>{it.name}</div>
                 </div>
-              </div>
-            )}
-            <div style={{ width: '100%', borderTop: '1px solid var(--hz-border)', marginTop: 20, paddingTop: 16 }}>
-              <div className="hz-panel-title" style={{ fontSize: 13, marginBottom: 10 }}>Payment Breakdown</div>
-              <div className="chip-row">
-                {Object.entries(data.byPayment || {}).length === 0 ? <span className="muted">No data</span> :
-                  Object.entries(data.byPayment).map(([k, v]) =>
-                    <span className="badge badge-green" key={k} style={{ textTransform: 'capitalize' }}>{k}: {inr(v)}</span>)}
-              </div>
+              ))}
             </div>
           </div>
+        </div>}
+
+        {kind === 'tax' && <div className="card" style={{ marginBottom: 16 }}>
+          <div className="card-header"><div className="card-title">GST Breakdown</div></div>
+          <div className="card-body">
+            <div className="form-grid">
+              <div className="field"><label>Taxable Value</label><input className="input" value={inr(t.sales ?? sales)} readOnly /></div>
+              <div className="field"><label>CGST</label><input className="input" value={inr(data.byTax?.CGST || 0, 2)} readOnly /></div>
+              <div className="field"><label>SGST</label><input className="input" value={inr(data.byTax?.SGST || 0, 2)} readOnly /></div>
+              <div className="field"><label>Total Tax</label><input className="input" value={inr(tax, 2)} readOnly /></div>
+            </div>
+          </div>
+        </div>}
+
+        {kind === 'payments' && Object.keys(data.byPayment || {}).length > 0 && <div className="card" style={{ marginBottom: 16 }}>
+          <div className="card-header"><div className="card-title">Collection by Mode</div></div>
+          <div className="card-body chip-row">
+            {Object.entries(data.byPayment).map(([k, v]) => <span className="badge badge-green" key={k} style={{ textTransform: 'capitalize', padding: '8px 12px' }}>{k}: {inr(v, 2)} ({sales ? round2(v / sales * 100) : 0}%)</span>)}
+          </div>
+        </div>}
+
+        <div className="card">
+          <div className="card-header"><div className="card-title">{KINDS.find(([k]) => k === kind)?.[1]} · {data.rows?.length || 0} rows</div></div>
+          <div className="table-wrap"><table>
+            <thead><tr>{(data.headers || []).map(h => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>
+              {(data.rows || []).map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j}>{v ?? '—'}</td>)}</tr>)}
+              {!data.rows?.length && <tr><td colSpan={Math.max(1, data.headers?.length || 1)} className="empty">No records for selected filters.</td></tr>}
+            </tbody>
+          </table></div>
         </div>
       </>}
     </div>
