@@ -77,9 +77,9 @@ export default function Dashboard() {
   const running = d.runningOrders;
   const completedToday = Math.max(0, d.todayCount - running);
   const segments = [
-    { label: 'Running', value: running, color: '#FFB74D' },
-    { label: 'Completed', value: completedToday, color: '#D32F2F' },
-    { label: 'Occupied Tables', value: d.tables.occupied, color: '#EF9A9A' },
+    { label: 'Running', value: running, color: '#D4A24A' },
+    { label: 'Completed', value: completedToday, color: '#7A1F2B' },
+    { label: 'Occupied Tables', value: d.tables.occupied, color: '#D7A7AE' },
   ];
 
   return (
@@ -106,12 +106,12 @@ export default function Dashboard() {
         <div className="hz-panel">
           <div className="hz-panel-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
             <div>
-              <div className="hz-panel-title"><span style={{ color: '#D32F2F' }}>◔</span> Sales Overview</div>
+              <div className="hz-panel-title"><span style={{ color: '#7A1F2B' }}>◔</span> Sales Overview</div>
               <div className="hz-panel-sub">Last 7 days revenue</div>
             </div>
             <div className="hz-legend">
-              <span><i className="hz-dot" style={{ background: '#D32F2F' }} /> Sales</span>
-              <span><i className="hz-dot" style={{ background: '#EF9A9A' }} /> Live</span>
+              <span><i className="hz-dot" style={{ background: '#7A1F2B' }} /> Sales</span>
+              <span><i className="hz-dot" style={{ background: '#D7A7AE' }} /> Live</span>
             </div>
           </div>
           <div className="hz-bars">
@@ -126,13 +126,13 @@ export default function Dashboard() {
         </div>
 
         <div className="hz-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div className="hz-panel-title" style={{ alignSelf: 'flex-start', marginBottom: 14 }}><span style={{ color: '#D32F2F' }}>◕</span> Order Status</div>
+          <div className="hz-panel-title" style={{ alignSelf: 'flex-start', marginBottom: 14 }}><span style={{ color: '#7A1F2B' }}>◕</span> Order Status</div>
           <div className="hz-donut-wrap">
             <Donut segments={segments} />
             <div className="hz-legend" style={{ justifyContent: 'center', marginTop: 16 }}>
-              <div style={{ textAlign: 'center' }}><div style={{ color: '#FFB74D', fontWeight: 800, fontSize: 18 }}>{running}</div><div>Running</div></div>
-              <div style={{ textAlign: 'center' }}><div style={{ color: '#D32F2F', fontWeight: 800, fontSize: 18 }}>{completedToday}</div><div>Completed</div></div>
-              <div style={{ textAlign: 'center' }}><div style={{ color: '#EF9A9A', fontWeight: 800, fontSize: 18 }}>{d.tables.occupied}</div><div>Tables</div></div>
+              <div style={{ textAlign: 'center' }}><div style={{ color: '#D4A24A', fontWeight: 800, fontSize: 18 }}>{running}</div><div>Running</div></div>
+              <div style={{ textAlign: 'center' }}><div style={{ color: '#7A1F2B', fontWeight: 800, fontSize: 18 }}>{completedToday}</div><div>Completed</div></div>
+              <div style={{ textAlign: 'center' }}><div style={{ color: '#D7A7AE', fontWeight: 800, fontSize: 18 }}>{d.tables.occupied}</div><div>Tables</div></div>
             </div>
           </div>
         </div>
@@ -151,8 +151,8 @@ export default function Dashboard() {
       </div>
 
       <div className="hz-banner">
-        <div className="hz-banner-orb" style={{ background: '#D32F2F', opacity: 0.25, top: -60, right: -30 }} />
-        <div className="hz-banner-orb" style={{ background: '#EF9A9A', opacity: 0.22, bottom: -70, left: -30 }} />
+        <div className="hz-banner-orb" style={{ background: '#7A1F2B', opacity: 0.25, top: -60, right: -30 }} />
+        <div className="hz-banner-orb" style={{ background: '#D7A7AE', opacity: 0.22, bottom: -70, left: -30 }} />
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
           <div className="hz-icon hz-icon-lg hz-emerald">✦</div>
           <div>
