@@ -3,10 +3,10 @@
 /* Restrosoft UI Guide palette: Maroon, White, Soft grey, Success green, Dark text */
 :root,
 [data-theme='light'] {
-  --bg: #F6F6F6;
-  --bg-soft: #F1F1F1;
-  --surface: #FFFFFF;
-  --surface-2: #FAFAFA;
+  --bg: #FFFFFF;
+  --bg-soft: #F5F5F5;
+  --surface: #F5F5F5;
+  --surface-2: #EFEFEF;
   --line: #E5E5E5;
   --line-strong: #D6D6D6;
   --text: #2B2B2B;
@@ -25,15 +25,15 @@
   --blue-text: #7A1F2B;
   --success: #2E7D32;
   --success-soft: #EDF7EE;
-  --gray-soft: #F3F3F3;
+  --gray-soft: #ECECEC;
   --sidebar-bg: #7A1F2B;
   --sidebar-text: #F6EAEA;
   --sidebar-hover: #D32F2F;
   --sidebar-active: #E53935;
   --sidebar-active-text: #FFFFFF;
   --sidebar-line: rgba(255,255,255,0.16);
-  --th-bg: #FAFAFA;
-  --row-hover: #FCFCFC;
+  --th-bg: #EFEFEF;
+  --row-hover: #F0F0F0;
   --input-bg: #FFFFFF;
   --input-border: #D9D9D9;
   --shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 10px 24px rgba(0, 0, 0, 0.05);
